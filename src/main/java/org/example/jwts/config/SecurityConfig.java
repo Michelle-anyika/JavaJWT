@@ -1,6 +1,7 @@
 package org.example.jwts.config;
 
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,10 +16,14 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    @Autowired
+    private JwtFilter jwtFilter;
 
     @Autowired
     private UserDetailsService userDetailsService;
@@ -28,10 +33,12 @@ public class SecurityConfig {
 
         return http.csrf(customizer -> customizer.disable()).
                 authorizeHttpRequests(request -> request
-                        .requestMatchers("login", "register").permitAll()
+                        .requestMatchers("/login", "/register").permitAll()
                         .anyRequest().authenticated()).
                 httpBasic(Customizer.withDefaults()).
-                sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).build();
+                sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .build();
 
 
     }
@@ -43,14 +50,14 @@ public class SecurityConfig {
 //        UserDetails user1 = User
 //                .withDefaultPasswordEncoder()
 //                .username("nicole")
-//                .password("Nicole123")
+//                .password("nic@123")
 //                .roles("USER")
 //                .build();
 //
 //        UserDetails user2 = User
 //                .withDefaultPasswordEncoder()
-//                .username("pascal")
-//                .password("pascalla@123")
+//                .username("raissa")
+//                .password("raissa@123")
 //                .roles("ADMIN")
 //                .build();
 //        return new InMemoryUserDetailsManager(user1, user2);
