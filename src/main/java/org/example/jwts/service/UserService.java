@@ -2,6 +2,7 @@ package org.example.jwts.service;
 
 import org.example.jwts.model.Users;
 import org.example.jwts.repo.UserRepo;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -39,4 +40,3 @@ public class UserService {
         }
     }
 }
-
